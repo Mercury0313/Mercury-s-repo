@@ -51,7 +51,8 @@ def main():
         ds = load_dataset(HF_REPO, ds_name, token=token)
         for split in ("train", "test"):
             out_path = os.path.join(out_dir, f"routing_data_{split}.jsonl")
-            with open(out_path, "w") as f:
+            #with open(out_path, "w") as f:
+            with open(out_path, "w", encoding="utf-8") as f:
                 for row in ds[split]:
                     for field in MAYBE_JSON_FIELDS:
                         if field in row:
@@ -73,7 +74,8 @@ def main():
             "service": row["service"],
         }
     pool_path = os.path.join(DATA_DIR, "llm_candidates", "default_llm.json")
-    with open(pool_path, "w") as f:
+    #with open(pool_path, "w") as f:
+    with open(pool_path, "w", encoding="utf-8") as f:
         json.dump(llm_json, f, indent=2, ensure_ascii=False)
     print(f"llm_candidates: {len(llm_json)} models -> {pool_path}")
     print("\nNext step: python generate_embeddings.py")
